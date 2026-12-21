@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Task | TaskFlow</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="main-content">
+
+        <section class="task-form">
+
+            <h1>Edit Your Task</h1>
+
+            <form method="POST">
+
+                <label>Task Name:</label>
+                <input
+                    type="text"
+                    name="task_name"
+                    value="{{ task.name }}"
+                    required
+                >
+
+                <label>Description:</label>
+                <textarea
+                    name="description"
+                    rows="4"
+                >{{ task.description or '' }}</textarea>
+
+                <label>Due Date:</label>
+                <input
+                    type="date"
+                    name="due_date"
+                    value="{{ task.date }}"
+                    required
+                >
+
+                <label>Due Time:</label>
+                <input
+                    type="time"
+                    name="due_time"
+                    value="{{ task.time }}"
+                    required
+                >
+
+                <label>Reminder Date:</label>
+                <input
+                    type="date"
+                    name="reminder_date"
+                    value="{{ task.reminder_date or '' }}"
+                >
+
+                <label>Reminder Time:</label>
+                <input
+                    type="time"
+                    name="reminder_time"
+                    value="{{ task.reminder_time or '' }}"
+                >
+
+                <button type="submit">Update Task</button>
+
+            </form>
+
+            <a href="/" class="view-all">← Back to Dashboard</a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

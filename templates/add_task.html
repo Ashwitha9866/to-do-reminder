@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Task</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Add New Task</h1>
+
+        <form method="POST" action="/add_task">
+
+            <!-- Task Name -->
+            <label for="task_name">Task Name:</label>
+            <input
+                type="text"
+                id="task_name"
+                name="task_name"
+                placeholder="Enter your task"
+                required
+            >
+
+            <!-- Reminder Date -->
+            <label for="reminder_date">Reminder Date:</label>
+            <input
+                type="date"
+                id="reminder_date"
+                name="reminder_date"
+                required
+            >
+
+            <!-- Reminder Time -->
+            <label for="reminder_time">Reminder Time:</label>
+            <input
+                type="time"
+                id="reminder_time"
+                name="reminder_time"
+                required
+            >
+
+            <!-- Description -->
+            <label for="description">Description:</label>
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Enter description"
+                rows="4"
+            ></textarea>
+
+            <!-- Due Date -->
+            <label for="due_date">Due Date:</label>
+            <input
+                type="date"
+                id="due_date"
+                name="due_date"
+                required
+            >
+
+            <!-- Due Time -->
+            <label for="due_time">Due Time:</label>
+            <input
+                type="time"
+                id="due_time"
+                name="due_time"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">Save Task</button>
+
+        </form>
+
+        {% if message %}
+            <h3>{{ message }}</h3>
+        {% endif %}
+
+        <br>
+
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>

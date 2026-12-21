@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Smart Task Manager</title>
+   
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+ 
+</head><body><div class="dashboard"><aside class="sidebar">
+    <h2 class="logo">TaskFlow<span>.</span></h2>
+
+    <p class="menu-title">MENU</p>
+
+    <a class="active" href="/">Dashboard</a>
+    <a href="#tasks">My Tasks</a>
+    <a href= "#upcoming">upcoming</a>
+    <a href="#completed">Completed</a>
+
+    <div class="sidebar-bottom">
+        <h3>Stay Organized!</h3>
+        <p>Plan your day and achieve your goals.</p>
+    </div>
+</aside>
+
+<main class="main-content">
+
+<header>
+    <div>
+        <h1>My Dashboard</h1>
+        <p>Welcome back! Let's organize your day.</p>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:15px;">
+
+        <span>Welcome, {{ user_name }}</span>
+
+        <div class="profile">
+            {{ user_name[0]|upper }}
+        </div>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+</header>
+    <section class="welcome">
+        <div>
+            <h2>Make Today Productive!</h2>
+            <p>Manage your tasks and never miss an important reminder.</p>
+        </div>
+        <div class="welcome-icon">✓</div>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Tasks</p>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Tasks</p>
+            <h2 id="pending">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Tasks</p>
+            <h2 id="completed-count">0</h2>
+        </div>
+
+    </section>
+
+    <section class="task-form">
+        <h2>Add New Task</h2>
+
+        <form id="taskForm">
+
+            <input type="text" id="task" placeholder="Enter your task name" required>
+
+            <div class="input-row">
+                <input type="date" id="date" required>
+
+                <input type="text" id="time"
+                    placeholder="HH:MM AM/PM"
+                    required
+                    pattern="(0?[1-9]|1[0-2]):[0-5][0-9] ?(AM|PM)"
+                    title="Enter time like 09:30 AM or 02:30 PM">
+
+            </div>
+           <h3>Set Reminder</h3>
+
+           <div class="input-row">
+               <input type="date" id="reminderDate">
+             <input type="text" id="reminderTime"
+                  placeholder="HH:MM AM/PM"
+                  pattern="(0?[1-9]|1[0-2]):[0-5][0-9]\s?(AM|PM|am|pm)"
+                  title="Enter time like 09:30 AM">
+           </div>
+          
+          <button type="button" 
+          id="enableNotifications">
+              Enable Notifications 
+         </button>
+           
+            <button type="submit">+ Add Task</button>
+
+        </form>
+    </section>
+
+    <section class="tasks-section" id="tasks">
+        <h2>My Daily Tasks</h2>
+
+        <div id="taskList">
+            <p class="empty">No tasks yet. Add your first task!</p>
+        </div>
+    </section>
+
+<section class="tasks-section" id="upcoming">
+
+    <h2>Upcoming Tasks</h2>
+
+    <div id="upcomingTaskList">
+        <p class="empty">No upcoming tasks.</p>
+    </div>
+
+</section>
+<section class="tasks-section" id="completed"><h2>Completed Tasks</h2>
+
+<div id="completedTaskList">
+    <p class="empty">No completed tasks yet.</p>
+</div>
+
+</section>
+</main>
+
+</div><script src="{{ url_for('static', filename='script.js') }}"></script></body>
+</html>
