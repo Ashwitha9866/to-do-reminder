@@ -129,7 +129,7 @@ def logout():
 
 class Task(db.Model):
 
-    _tablename_ = "tasks"
+    __tablename__ = "tasks"
 
     id = db.Column(db.Integer, primary_key=True)
 
@@ -393,13 +393,21 @@ def edit_task(task_id):
         return redirect("/")
 
     return render_template("edit_task.html", task=task)
-   # Run Application
+  
+# Database Initialization
 
-if __name__ == "__main__":
-
+def initialize_database():
     with app.app_context():
 
         db.create_all()
+        print("DATABASE PATH:", database_path, flush=True)
+
+        print("DATABASE TABLES:", db.metadata.tables.keys(), flush=True)
+
+        inspector = db.inspect(db.engine)
+
+        print("ACTUAL TABLES:", inspector.get_table_names(), flush=True)
+        print("Database tables created successfully!", flush=True)
 
         columns = db.session.execute(
             text("PRAGMA table_info(tasks)")
@@ -408,23 +416,18 @@ if __name__ == "__main__":
         column_names = [column[1] for column in columns]
 
         if "user_id" not in column_names:
-
             db.session.execute(
                 text("ALTER TABLE tasks ADD COLUMN user_id INTEGER")
             )
-
             db.session.commit()
 
-            print("User ID column added successfully!")
-
-        # Assign old tasks to existing account
+            print("User ID column added successfully!", flush=True)
 
         old_user = User.query.filter_by(
             email="Kurmindlaashwitha@gmail.com"
         ).first()
 
         if old_user:
-
             Task.query.filter_by(
                 user_id=None
             ).update({
@@ -433,10 +436,13 @@ if __name__ == "__main__":
 
             db.session.commit()
 
-            print("Old tasks assigned successfully!")
-
+            print("Old tasks assigned successfully!", flush=True)
         else:
+            print("Old user account not found!", flush=True)
 
-            print("Old user account not found!")
 
-    app.run(debug=True)
+initialize_database()
+
+
+if _name_ == "_main_":
+    app.run(debug=False)
