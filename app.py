@@ -444,5 +444,5 @@ def initialize_database():
 initialize_database()
 
 
-if _name_ == "_main_":
-    app.run(debug=False)
+if __name__ == "__main__":
+    app.run(debug=True)
